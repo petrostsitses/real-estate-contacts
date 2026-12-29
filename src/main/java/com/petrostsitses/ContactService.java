@@ -14,4 +14,8 @@ public class ContactService {
         Contact contact = new Contact(phoneNumber);
         return contactRepository.save(contact);
     }
+
+    public boolean isInDoNotCallList(String phoneNumber){
+        return contactRepository.findByPhoneNumber(phoneNumber).isPresent();
+    }
 }
