@@ -7,26 +7,20 @@ import jakarta.persistence.*;
 public class Contact {
     @Column(nullable = false, unique = true)
     private String phoneNumber;
-    private boolean canCall;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     public Contact(){}
 
-    public Contact(String phoneNumber, boolean canCall){
+    public Contact(String phoneNumber ){
         this.phoneNumber = phoneNumber;
-        this.canCall = canCall;
+
     }
 
     public String getPhoneNumber() {
 
         return phoneNumber;
-    }
-
-    public boolean isCanCall() {
-
-        return canCall;
     }
 
 
