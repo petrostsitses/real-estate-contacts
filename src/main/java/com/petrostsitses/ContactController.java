@@ -1,0 +1,24 @@
+package com.petrostsitses;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/contacts")
+public class ContactController {
+    private final ContactService contactService;
+
+    public ContactController(ContactService contactService){
+        this.contactService = contactService;
+    }
+
+    @PostMapping
+    public Contact addContact(@RequestBody Contact contact){
+        return contactService.addContact(contact.getPhoneNumber());
+    }
+
+    @GetMapping("/check")
+    public boolean checkNumber(@RequestParam String phoneNumber){
+        return contactService.isInDoNotCallList(phoneNumber);
+    }
+
+}
