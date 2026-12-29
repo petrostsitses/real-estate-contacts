@@ -21,4 +21,9 @@ public class ContactController {
         return contactService.isInDoNotCallList(phoneNumber);
     }
 
+    @DeleteMapping("/{id}")
+    public void deleteContact(@PathVariable Long id){
+        contactService.deleteContact(id);
+    }
+
 }
