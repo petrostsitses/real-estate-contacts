@@ -18,4 +18,8 @@ public class ContactService {
     public boolean isInDoNotCallList(String phoneNumber){
         return contactRepository.findByPhoneNumber(phoneNumber).isPresent();
     }
+
+    public void deleteContact(Long id){
+        contactRepository.deleteById(id);
+    }
 }
