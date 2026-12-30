@@ -7,6 +7,11 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class ContactImportService {
+    private final ContactService contactService;
+
+    public ContactImportService(ContactService contactService){
+        this.contactService = contactService;
+    }
 
     public void importContacts(String text){
         ContactSource source = ContactSource.OTHER;
@@ -17,10 +22,12 @@ public class ContactImportService {
             if(Character.isDigit(line.charAt(0))){
                 String parts []= line.split(" ", 2);
                 DoNotCallReason reason = findReason(parts[1]);
-                System.out.println("ΤΗΛΕΦΩΝΟ: " + parts[0]);
-                System.out.println("Σημειώσεις: " + parts[1]);
-                System.out.println("Πηγή: " + source);
-                System.out.println("Λόγος: " + reason);
+                if(contactService.isInDoNotCallList(parts[0])){
+                    System.out.println("Υπάρχει ήδη:" + line);
+                    continue;
+                }
+                contactService.addContact(parts[0],reason,source,parts[1]);
+
             }
             else{
                 source = findSource(line);
@@ -67,4 +74,6 @@ public class ContactImportService {
             return DoNotCallReason.OTHER;
         }
     }
+
+
 }
