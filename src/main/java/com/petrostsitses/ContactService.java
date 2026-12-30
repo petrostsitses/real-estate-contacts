@@ -4,6 +4,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @Service
 public class ContactService {
     private final ContactRepository contactRepository;
@@ -43,5 +45,9 @@ public class ContactService {
         contact.setNotes(notes);
         return contactRepository.save(contact);
 
+    }
+
+    public List<Contact> getAllContacts(){
+        return contactRepository.findAll();
     }
 }

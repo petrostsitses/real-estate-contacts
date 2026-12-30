@@ -2,6 +2,8 @@ package com.petrostsitses;
 
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/contacts")
 public class ContactController {
@@ -31,6 +33,11 @@ public class ContactController {
     public Contact updateContact(@PathVariable Long id, @RequestBody Contact contact){
         return contactService.updateContact(id, contact.getPhoneNumber(), contact.getReason(), contact.getSource(), contact.getNotes());
 
+    }
+
+    @GetMapping
+    public List<Contact> getAllContacts(){
+        return contactService.getAllContacts();
     }
 
 }
