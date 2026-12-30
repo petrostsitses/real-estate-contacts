@@ -44,6 +44,13 @@ public class Contact {
         return reason;
     }
 
+    public String getReasonLabel(){
+        if(reason == null){
+            return null;
+        }
+        return reason.getLabel();
+    }
+
     public void setReason(DoNotCallReason reason) {
 
         this.reason = reason;
@@ -51,6 +58,13 @@ public class Contact {
 
     public ContactSource getSource() {
         return source;
+    }
+
+    public String getSourceLabel(){
+        if(source == null){
+            return null;
+        }
+        return source.getLabel();
     }
 
     public void setSource(ContactSource source) {
