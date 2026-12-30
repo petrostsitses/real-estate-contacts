@@ -13,7 +13,7 @@ public class ContactController {
 
     @PostMapping
     public Contact addContact(@RequestBody Contact contact){
-        return contactService.addContact(contact.getPhoneNumber());
+        return contactService.addContact(contact.getPhoneNumber(),contact.getReason());
     }
 
     @GetMapping("/check")

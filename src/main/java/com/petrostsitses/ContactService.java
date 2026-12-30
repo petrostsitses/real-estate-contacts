@@ -13,11 +13,11 @@ public class ContactService {
         this.contactRepository = contactRepository;
     }
 
-    public Contact addContact(String phoneNumber){
+    public Contact addContact(String phoneNumber,DoNotCallReason reason){
         if(isInDoNotCallList(phoneNumber)){
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Phone Number already exists");
         }
-        Contact contact = new Contact(phoneNumber);
+        Contact contact = new Contact(phoneNumber,reason);
         return contactRepository.save(contact);
     }
 
