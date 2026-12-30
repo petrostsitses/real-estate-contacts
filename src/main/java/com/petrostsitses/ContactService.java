@@ -7,6 +7,7 @@ public class ContactService {
     private final ContactRepository contactRepository;
 
     public ContactService(ContactRepository contactRepository){
+
         this.contactRepository = contactRepository;
     }
 
@@ -20,6 +21,14 @@ public class ContactService {
     }
 
     public void deleteContact(Long id){
+
         contactRepository.deleteById(id);
+    }
+
+    public Contact updateContact(Long id,String phoneNumber){
+        Contact contact = contactRepository.findById(id).orElseThrow();
+        contact.setPhoneNumber(phoneNumber);
+        return contactRepository.save(contact);
+
     }
 }
