@@ -31,6 +31,9 @@ public class ContactService {
     }
 
     public Contact updateContact(Long id,String phoneNumber){
+        if(isInDoNotCallList(phoneNumber)){
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Phone Number already exists");
+        }
         Contact contact = contactRepository.findById(id).orElseThrow();
         contact.setPhoneNumber(phoneNumber);
         return contactRepository.save(contact);
