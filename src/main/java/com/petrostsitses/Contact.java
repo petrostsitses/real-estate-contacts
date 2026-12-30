@@ -10,11 +10,14 @@ public class Contact {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Enumerated(EnumType.STRING)
+    private DoNotCallReason reason;
 
     public Contact(){}
 
-    public Contact(String phoneNumber ){
+    public Contact(String phoneNumber, DoNotCallReason reason){
         this.phoneNumber = phoneNumber;
+        this.reason = reason;
 
     }
 
@@ -29,6 +32,16 @@ public class Contact {
 
 
     public Long getId(){
+
         return id;
     }
+
+    public DoNotCallReason getReason() {
+        return reason;
+    }
+
+    public void setReason(DoNotCallReason reason) {
+        this.reason = reason;
+    }
 }
+

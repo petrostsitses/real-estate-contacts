@@ -13,11 +13,11 @@ public class ContactService {
         this.contactRepository = contactRepository;
     }
 
-    public Contact addContact(String phoneNumber){
+    public Contact addContact(String phoneNumber,DoNotCallReason reason){
         if(isInDoNotCallList(phoneNumber)){
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Phone Number already exists");
         }
-        Contact contact = new Contact(phoneNumber);
+        Contact contact = new Contact(phoneNumber,reason);
         return contactRepository.save(contact);
     }
 
@@ -30,13 +30,15 @@ public class ContactService {
         contactRepository.deleteById(id);
     }
 
-    public Contact updateContact(Long id,String phoneNumber){
-        if(isInDoNotCallList(phoneNumber)){
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Phone Number already exists");
-        }
+    public Contact updateContact(Long id,String phoneNumber, DoNotCallReason reason){
         Contact contact = contactRepository.findById(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Contact not found"));
+        if(!contact.getPhoneNumber().equals(phoneNumber) && isInDoNotCallList(phoneNumber)){
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Phone Number already exists");
+        }
+
         contact.setPhoneNumber(phoneNumber);
+        contact.setReason(reason);
         return contactRepository.save(contact);
 
     }

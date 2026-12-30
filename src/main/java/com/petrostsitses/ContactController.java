@@ -13,7 +13,7 @@ public class ContactController {
 
     @PostMapping
     public Contact addContact(@RequestBody Contact contact){
-        return contactService.addContact(contact.getPhoneNumber());
+        return contactService.addContact(contact.getPhoneNumber(),contact.getReason());
     }
 
     @GetMapping("/check")
@@ -29,7 +29,7 @@ public class ContactController {
 
     @PutMapping("/{id}")
     public Contact updateContact(@PathVariable Long id, @RequestBody Contact contact){
-        return contactService.updateContact(id, contact.getPhoneNumber());
+        return contactService.updateContact(id, contact.getPhoneNumber(), contact.getReason());
 
     }
 
