@@ -13,11 +13,11 @@ public class ContactService {
         this.contactRepository = contactRepository;
     }
 
-    public Contact addContact(String phoneNumber,DoNotCallReason reason, ContactSource source){
+    public Contact addContact(String phoneNumber,DoNotCallReason reason, ContactSource source, String notes){
         if(isInDoNotCallList(phoneNumber)){
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Phone Number already exists");
         }
-        Contact contact = new Contact(phoneNumber,reason,source);
+        Contact contact = new Contact(phoneNumber,reason,source, notes);
         return contactRepository.save(contact);
     }
 
@@ -30,7 +30,7 @@ public class ContactService {
         contactRepository.deleteById(id);
     }
 
-    public Contact updateContact(Long id,String phoneNumber, DoNotCallReason reason, ContactSource source){
+    public Contact updateContact(Long id,String phoneNumber, DoNotCallReason reason, ContactSource source,String notes){
         Contact contact = contactRepository.findById(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Contact not found"));
         if(!contact.getPhoneNumber().equals(phoneNumber) && isInDoNotCallList(phoneNumber)){
@@ -40,6 +40,7 @@ public class ContactService {
         contact.setPhoneNumber(phoneNumber);
         contact.setReason(reason);
         contact.setSource(source);
+        contact.setNotes(notes);
         return contactRepository.save(contact);
 
     }
