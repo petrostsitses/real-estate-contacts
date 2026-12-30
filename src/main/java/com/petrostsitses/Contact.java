@@ -12,12 +12,15 @@ public class Contact {
     private Long id;
     @Enumerated(EnumType.STRING)
     private DoNotCallReason reason;
+    @Enumerated(EnumType.STRING)
+    private ContactSource source;
 
     public Contact(){}
 
-    public Contact(String phoneNumber, DoNotCallReason reason){
+    public Contact(String phoneNumber, DoNotCallReason reason,ContactSource source){
         this.phoneNumber = phoneNumber;
         this.reason = reason;
+        this.source = source;
 
     }
 
@@ -37,11 +40,21 @@ public class Contact {
     }
 
     public DoNotCallReason getReason() {
+
         return reason;
     }
 
     public void setReason(DoNotCallReason reason) {
+
         this.reason = reason;
+    }
+
+    public ContactSource getSource() {
+        return source;
+    }
+
+    public void setSource(ContactSource source) {
+        this.source = source;
     }
 }
 
