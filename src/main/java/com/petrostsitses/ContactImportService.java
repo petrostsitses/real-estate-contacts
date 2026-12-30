@@ -16,9 +16,11 @@ public class ContactImportService {
             }
             if(Character.isDigit(line.charAt(0))){
                 String parts []= line.split(" ", 2);
+                DoNotCallReason reason = findReason(parts[1]);
                 System.out.println("ΤΗΛΕΦΩΝΟ: " + parts[0]);
                 System.out.println("Σημειώσεις: " + parts[1]);
                 System.out.println("Πηγή: " + source);
+                System.out.println("Λόγος: " + reason);
             }
             else{
                 source = findSource(line);
@@ -44,6 +46,25 @@ public class ContactImportService {
         }
         else{
             return ContactSource.OTHER;
+        }
+    }
+
+    private DoNotCallReason findReason(String notes){
+        String lower = notes.toLowerCase();
+        if(lower.contains("ενδιαφ")){
+            return DoNotCallReason.NOT_INTERESTED;
+        }
+        if(lower.contains("αλλο") || lower.contains("άλλο")){
+            return DoNotCallReason.OTHER_AGENT;
+        }
+        if(lower.contains("νοικι")){
+            return DoNotCallReason.RENTED;
+        }
+        if(lower.contains("πουληθ") || lower.contains("πουλήθ")){
+            return DoNotCallReason.SOLD;
+        }
+        else{
+            return DoNotCallReason.OTHER;
         }
     }
 }
