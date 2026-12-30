@@ -1,6 +1,8 @@
 package com.petrostsitses;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class ContactService {
@@ -12,6 +14,9 @@ public class ContactService {
     }
 
     public Contact addContact(String phoneNumber){
+        if(isInDoNotCallList(phoneNumber)){
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Phone Number already exists");
+        }
         Contact contact = new Contact(phoneNumber);
         return contactRepository.save(contact);
     }
@@ -26,6 +31,9 @@ public class ContactService {
     }
 
     public Contact updateContact(Long id,String phoneNumber){
+        if(isInDoNotCallList(phoneNumber)){
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Phone Number already exists");
+        }
         Contact contact = contactRepository.findById(id).orElseThrow();
         contact.setPhoneNumber(phoneNumber);
         return contactRepository.save(contact);
