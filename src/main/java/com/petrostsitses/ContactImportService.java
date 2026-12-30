@@ -11,7 +11,9 @@ public class ContactImportService {
                 continue;
             }
             if(Character.isDigit(line.charAt(0))){
-                System.out.println("ΤΗΛΕΦΩΝΟ: " + line);
+                String parts []= line.split(" ", 2);
+                System.out.println("ΤΗΛΕΦΩΝΟ: " + parts[0]);
+                System.out.println("Σημιεώσεις: " + parts[1]);
             }
             else{
                 System.out.println("ΕΠΙΚΕΦΑΛΙΔΑ: " + line);
