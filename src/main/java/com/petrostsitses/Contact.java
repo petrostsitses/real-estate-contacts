@@ -14,13 +14,16 @@ public class Contact {
     private DoNotCallReason reason;
     @Enumerated(EnumType.STRING)
     private ContactSource source;
+    @Column(length = 1000)
+    private String notes;
 
     public Contact(){}
 
-    public Contact(String phoneNumber, DoNotCallReason reason,ContactSource source){
+    public Contact(String phoneNumber, DoNotCallReason reason,ContactSource source,String notes){
         this.phoneNumber = phoneNumber;
         this.reason = reason;
         this.source = source;
+        this.notes = notes;
 
     }
 
@@ -69,6 +72,14 @@ public class Contact {
 
     public void setSource(ContactSource source) {
         this.source = source;
+    }
+
+    public String getNotes(){
+        return notes;
+    }
+
+    public void setNotes(String notes) {
+        this.notes = notes;
     }
 }
 
