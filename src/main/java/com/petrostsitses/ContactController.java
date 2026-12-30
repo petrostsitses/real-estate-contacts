@@ -23,7 +23,14 @@ public class ContactController {
 
     @DeleteMapping("/{id}")
     public void deleteContact(@PathVariable Long id){
+
         contactService.deleteContact(id);
+    }
+
+    @PutMapping("/{id}")
+    public Contact updateContact(@PathVariable Long id, @RequestBody Contact contact){
+        return contactService.updateContact(id, contact.getPhoneNumber());
+
     }
 
 }
