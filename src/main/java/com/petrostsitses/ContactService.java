@@ -16,15 +16,17 @@ public class ContactService {
     }
 
     public Contact addContact(String phoneNumber,DoNotCallReason reason, ContactSource source, String notes){
+        String cleanedPhoneNumber = cleanPhoneNumber(phoneNumber);
         if(isInDoNotCallList(phoneNumber)){
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Phone Number already exists");
         }
-        Contact contact = new Contact(phoneNumber,reason,source, notes);
+        Contact contact = new Contact(cleanedPhoneNumber,reason,source, notes);
         return contactRepository.save(contact);
     }
 
     public boolean isInDoNotCallList(String phoneNumber){
-        return contactRepository.findByPhoneNumber(phoneNumber).isPresent();
+        String cleanedPhoneNumber = cleanPhoneNumber(phoneNumber);
+        return contactRepository.findByPhoneNumber(cleanedPhoneNumber).isPresent();
     }
 
     public void deleteContact(Long id){
@@ -33,13 +35,14 @@ public class ContactService {
     }
 
     public Contact updateContact(Long id,String phoneNumber, DoNotCallReason reason, ContactSource source,String notes){
+        String cleanedPhoneNumber =  cleanPhoneNumber(phoneNumber);
         Contact contact = contactRepository.findById(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Contact not found"));
-        if(!contact.getPhoneNumber().equals(phoneNumber) && isInDoNotCallList(phoneNumber)){
+        if(!contact.getPhoneNumber().equals(cleanedPhoneNumber) && isInDoNotCallList(cleanedPhoneNumber)){
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Phone Number already exists");
         }
 
-        contact.setPhoneNumber(phoneNumber);
+        contact.setPhoneNumber(cleanedPhoneNumber);
         contact.setReason(reason);
         contact.setSource(source);
         contact.setNotes(notes);
@@ -48,6 +51,11 @@ public class ContactService {
     }
 
     public List<Contact> getAllContacts(){
+
         return contactRepository.findAll();
+    }
+
+    private String cleanPhoneNumber(String phoneNumber){
+        return phoneNumber.replace(" ", "");
     }
 }
