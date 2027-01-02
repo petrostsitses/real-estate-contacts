@@ -30,6 +30,9 @@ public class ContactService {
 
     public boolean isInDoNotCallList(String phoneNumber){
         String cleanedPhoneNumber = cleanPhoneNumber(phoneNumber);
+        if(!isTenDigitPhoneNumber(cleanedPhoneNumber)){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Phone Number must have 10 digits");
+        }
         return contactRepository.findByPhoneNumber(cleanedPhoneNumber).isPresent();
     }
 
