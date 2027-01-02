@@ -17,9 +17,13 @@ public class ContactService {
 
     public Contact addContact(String phoneNumber,DoNotCallReason reason, ContactSource source, String notes){
         String cleanedPhoneNumber = cleanPhoneNumber(phoneNumber);
-        if(isInDoNotCallList(phoneNumber)){
+        if(!isTenDigitPhoneNumber(cleanedPhoneNumber)){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Phone Number must have 10 digits");
+        }
+        if(isInDoNotCallList(cleanedPhoneNumber)){
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Phone Number already exists");
         }
+
         Contact contact = new Contact(cleanedPhoneNumber,reason,source, notes);
         return contactRepository.save(contact);
     }
@@ -38,6 +42,10 @@ public class ContactService {
         String cleanedPhoneNumber =  cleanPhoneNumber(phoneNumber);
         Contact contact = contactRepository.findById(id).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Contact not found"));
+
+        if(!isTenDigitPhoneNumber(cleanedPhoneNumber)){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Phone Number must have 10 digits");
+        }
         if(!contact.getPhoneNumber().equals(cleanedPhoneNumber) && isInDoNotCallList(cleanedPhoneNumber)){
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Phone Number already exists");
         }
@@ -57,5 +65,10 @@ public class ContactService {
 
     private String cleanPhoneNumber(String phoneNumber){
         return phoneNumber.replace(" ", "");
+    }
+
+    private boolean isTenDigitPhoneNumber(String phoneNumber){
+        return phoneNumber.matches("[0-9]{10}");
+
     }
 }
