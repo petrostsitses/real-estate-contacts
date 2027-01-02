@@ -21,12 +21,16 @@ public class ContactImportService {
             }
             if(Character.isDigit(line.charAt(0))){
                 String parts []= line.split(" ", 2);
-                DoNotCallReason reason = findReason(parts[1]);
+                String notes = "";
+                if(parts.length > 1){
+                    notes = parts[1];
+                }
+                DoNotCallReason reason = findReason(notes);
                 if(contactService.isInDoNotCallList(parts[0])){
                     System.out.println("Υπάρχει ήδη:" + line);
                     continue;
                 }
-                contactService.addContact(parts[0],reason,source,parts[1]);
+                contactService.addContact(parts[0],reason,source,notes);
 
             }
             else{
