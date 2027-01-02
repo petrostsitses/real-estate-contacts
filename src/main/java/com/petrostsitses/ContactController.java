@@ -8,14 +8,21 @@ import java.util.List;
 @RequestMapping("/contacts")
 public class ContactController {
     private final ContactService contactService;
+    private final ContactImportService importService;
 
-    public ContactController(ContactService contactService){
+    public ContactController(ContactService contactService, ContactImportService importService){
         this.contactService = contactService;
+        this.importService = importService;
     }
 
     @PostMapping
     public Contact addContact(@RequestBody Contact contact){
         return contactService.addContact(contact.getPhoneNumber(),contact.getReason(), contact.getSource(),contact.getNotes());
+    }
+
+    @PostMapping("/import")
+    public void importContacts(@RequestBody String text){
+        importService.importContacts(text);
     }
 
     @GetMapping("/check")
